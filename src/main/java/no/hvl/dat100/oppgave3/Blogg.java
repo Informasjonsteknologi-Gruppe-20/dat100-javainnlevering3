@@ -2,71 +2,98 @@ package no.hvl.dat100.oppgave3;
 
 import no.hvl.dat100.common.TODO;
 import no.hvl.dat100.oppgave1.*;
+import no.hvl.dat100.oppgave2.Tekst;
+
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class Blogg {
 
-	// TODO: objektvariable 
+	// TODO: objektvariable
+	private Innlegg[] innleggtabell;
+	private int nesteLedig;
 
 	public Blogg() {
-		throw new UnsupportedOperationException(TODO.constructor("Blogg"));
+		innleggtabell = new Innlegg[20];
+		nesteLedig = 0;
 	}
 
 	public Blogg(int lengde) {
-		throw new UnsupportedOperationException(TODO.constructor("Blogg"));
+		innleggtabell = new Innlegg[lengde];
+		nesteLedig = 0;
 	}
 
 	public int getAntall() {
-		throw new UnsupportedOperationException(TODO.method());
+		return (int)Stream.of(innleggtabell).filter(Objects::nonNull).count();
 	}
 	
 	public Innlegg[] getSamling() {
-		throw new UnsupportedOperationException(TODO.method());
-
+		return innleggtabell;
 	}
-	
-	public int finnInnlegg(Innlegg innlegg) {
 
-		throw new UnsupportedOperationException(TODO.method());
+	public Innlegg[] getAlleInnlegg(){
+		return Stream.of(innleggtabell).filter(Objects::nonNull).toArray(Innlegg[]::new);
+	}
+
+	public int finnInnlegg(Innlegg innlegg) {
+		for(int index = 0; index < innleggtabell.length;index++){
+			Innlegg element = innleggtabell[index];
+			if(element != null && element.getId() == innlegg.getId()) return index;
+		}
+		return -1;
 	}
 
 	public boolean finnes(Innlegg innlegg) {
-		throw new UnsupportedOperationException(TODO.method());
+		return Stream.of(innleggtabell).anyMatch(innlegg::erLik);
 	}
 
 	public boolean ledigPlass() {
-		throw new UnsupportedOperationException(TODO.method());
-
+		return Stream.of(innleggtabell).anyMatch(Objects::isNull);
 	}
 	
 	public boolean leggTil(Innlegg innlegg) {
+		if (finnes(innlegg)) return false;
+		for(int index = 0; index < innleggtabell.length;index++){
+			if(innleggtabell[index] == null) {
+				innleggtabell[index] = innlegg;
+				return true;
+			}
+		}
+		return false;
+	}
 
-		throw new UnsupportedOperationException(TODO.method());
-	}
-	
+
 	public String toString() {
-		throw new UnsupportedOperationException(TODO.method());
+        return getAntall() + "\n" + Stream.of(getSamling()).map(Objects::toString).collect(Collectors.joining());
 	}
+
 
 	// valgfrie oppgaver nedenfor
 	
 	public void utvid() {
-		throw new UnsupportedOperationException(TODO.method());
+		Innlegg[] newArray = new Innlegg[innleggtabell.length * 2];
+		Innlegg[] oldeElements = getSamling();
+		System.arraycopy(oldeElements,0,newArray,0,oldeElements.length);
+		innleggtabell = newArray;
 	}
 	
 	public boolean leggTilUtvid(Innlegg innlegg) {
-
-		throw new UnsupportedOperationException(TODO.method());
-		
+		if(!ledigPlass()) utvid();
+		return leggTil(innlegg);
 	}
 	
 	public boolean slett(Innlegg innlegg) {
-		
-		throw new UnsupportedOperationException(TODO.method());
+		if(!finnes(innlegg)) return false;
+		innleggtabell[finnInnlegg(innlegg)] = null;
+		return true;
+
 	}
 	
 	public int[] search(String keyword) {
-		
-		throw new UnsupportedOperationException(TODO.method());
-
+		return Stream.of(innleggtabell)
+				.filter(innlegg->innlegg instanceof Tekst tekst && tekst.getTekst().contains(keyword))
+				.mapToInt(Innlegg::getId).toArray();
 	}
 }
