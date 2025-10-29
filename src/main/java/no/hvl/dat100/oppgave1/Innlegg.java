@@ -15,24 +15,18 @@ public abstract class Innlegg {
 	}
 
 	public Innlegg(int id, String bruker, String dato) {
-		this.id = id;
-		this.bruker = bruker;
-		this.dato = dato;
-		this.likes = 0;
+		this(id,bruker,dato,0);
 	}
 
 	public Innlegg(int id, String bruker, String dato, int likes) {
-
 		this.id = id;
 		this.bruker = bruker;
 		this.dato = dato;
 		this.likes = likes;
-
 	}
 	
 	public String getBruker() {
 		return bruker;
-
 	}
 
 	public void setBruker(String bruker) {
@@ -49,7 +43,6 @@ public abstract class Innlegg {
 
 	public int getId() {
 		return id;
-
 	}
 
 	public int getLikes() {
@@ -72,7 +65,6 @@ public abstract class Innlegg {
 
 	// Metoden nedenfor er kun for valgfri oppgave 6
 	public String toHTML() {
-		
 		throw new UnsupportedOperationException(TODO.method());
 				
 	}
